@@ -21,14 +21,14 @@ import "Srl/Net.alusus";
 import "Srl/Console.alusus";
 import "Srl/System.alusus";
 import "Srl/Fs.alusus";
-import "Spp";
+import "compiler";
 import "Build";
 import "Apm";
-Apm.importPackage("Alusus/Sle@0.3", "Srl/Net");
-Apm.importPackage("Alusus/Json@0.3");
-Apm.importPackage("Alusus/Crypto@0.1");
-Apm.importPackage("Alusus/I18n@0.4");
-Apm.importPackage("Alusus/ProgArg@0.3");
+Apm.importPackage("Alusus/Sle@1.0", "Srl/Net");
+Apm.importPackage("Alusus/Json@1.0");
+Apm.importPackage("Alusus/Crypto@1.0");
+Apm.importPackage("Alusus/I18n@1.0");
+Apm.importPackage("Alusus/ProgArg@1.0");
 
 import "Config";
 import "PublishDrivers/PublishDriver";
@@ -40,7 +40,7 @@ import "PublishDrivers/PublishDriver";
 
     // Paths
     def buildPath: String(1, "Build");
-    def nashirPath: String = getThisSourceDirectory[];
+    var nashirPath: String = getThisSourceDirectory[];
     def myWorkDir: String;
 
     // Translation Variables
@@ -110,8 +110,8 @@ import "PublishDrivers/PublishDriver";
     }
 
     func publish() {
-        def fp: ptr[Fs.File] = Fs.openProcess("pwd", "r");
-        def path: array[char, 1035];
+        var fp: ptr[Fs.File] = Fs.openProcess("pwd", "r");
+        var path: array[Char, 1035];
         Fs.readLine(path~ptr, 1035, fp);
         Fs.closeProcess(fp);
         myWorkDir = String(path~ptr);
@@ -162,7 +162,7 @@ import "PublishDrivers/PublishDriver";
 
     func isWebPlatformInUse(): Bool {
         use Srl;
-        def webPlatform: Array[ref[Node]] = Spp.astMgr.findElements(
+        var webPlatform: Array[ref[Node]] = Spp.astMgr.findElements(
             (ast WebPlatform),
             Root~ast,
             Spp.SeekerFlags.SKIP_OWNERS | Spp.SeekerFlags.SKIP_USES | Spp.SeekerFlags.SKIP_CHILDREN
@@ -249,16 +249,16 @@ import "PublishDrivers/PublishDriver";
     }
 
     func raiseInitializeError(msg: CharsPtr) {
-        def error: String = i18nOut("Nashir initialization error.") + " " + i18nOut(msg);
+        var error: String = i18nOut("Nashir initialization error.") + " " + i18nOut(msg);
         System.fail(1, error);
     }
 
-    func generateStringLiteralList(strs: Array[CharsPtr]): SrdRef[Node] {
-        def list: SrdRef[List] = newSrdObj[List];
+    func generateStringLiteralList(strs: Array[CharsPtr]): SRef[Node] {
+        var list: SRef[List] = newSObj[List];
         def listContainer: DynContainerOf[list.obj, Node];
         def i: Int;
         for i = 0, i < strs.getLength(), ++i {
-            def arg: SrdRef[StringLiteral] = newSrdObj[StringLiteral];
+            var arg: SRef[StringLiteral] = newSObj[StringLiteral];
             arg.value.value = String(strs(i));
             listContainer.addElement(arg.obj);
         }
@@ -276,7 +276,7 @@ import "PublishDrivers/PublishDriver";
             Srl.Console.print("Starting server on port %d...\nURL: http://localhost:%d/\n", serverPort, serverPort);
             def port: String;
             port += serverPort;
-            def options: Srl.Array[CharsPtr] = Srl.Array[CharsPtr]({ "listening_ports", port });
+            var options: Srl.Array[CharsPtr] = Srl.Array[CharsPtr]({ "listening_ports", port });
             options.add(serverOptions);
             WebPlatform.buildAndRunServer[serverModules](options);
         }
@@ -287,7 +287,7 @@ import "PublishDrivers/PublishDriver";
             Srl.Console.print("Starting server on port %d...\nURL: http://localhost:%d/\n", serverPort, serverPort);
             def port: String;
             port += serverPort;
-            def options: Srl.Array[CharsPtr] = Srl.Array[CharsPtr]({ "listening_ports", port });
+            var options: Srl.Array[CharsPtr] = Srl.Array[CharsPtr]({ "listening_ports", port });
             options.add(serverOptions);
             runServer[serverModules](Srl.String(assetsPath), Srl.String(endpointsPath), options);
             return 0;
@@ -307,7 +307,7 @@ import "PublishDrivers/PublishDriver";
                 ProgArg.printHelp(2);
             };
 
-            subCmds = Array[SrdRef[ProgArg.CmdDef]]({
+            subCmds = Array[SRef[ProgArg.CmdDef]]({
                 ProgArg.CmdDef().{
                     kwd = "start";
                     description = "Start the application.";

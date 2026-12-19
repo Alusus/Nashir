@@ -17,7 +17,7 @@
  * License along with this library; if not, see <https://www.gnu.org/licenses/>.
  */
 
-Apm.importPackage("Alusus/AlususNet@0.3");
+Apm.importPackage("Alusus/AlususNet@1.0");
 
 @merge module Nashir {
     class AlususNetPublishDriver {
@@ -31,16 +31,16 @@ Apm.importPackage("Alusus/AlususNet@0.3");
             this.apiToken = apiToken;
         }
 
-        handler this_type(): SrdRef[AlususNetPublishDriver] {
-            return SrdRef[AlususNetPublishDriver]().{ alloc()~init(String(), String()) };
+        handler this_type(): SRef[AlususNetPublishDriver] {
+            return SRef[AlususNetPublishDriver]().{ alloc()~init(String(), String()) };
         }
 
-        handler this_type(pubProjName: String): SrdRef[AlususNetPublishDriver] {
-            return SrdRef[AlususNetPublishDriver]().{ alloc()~init(pubProjName, String()) };
+        handler this_type(pubProjName: String): SRef[AlususNetPublishDriver] {
+            return SRef[AlususNetPublishDriver]().{ alloc()~init(pubProjName, String()) };
         }
 
-        handler this_type(pubProjName: String, apiTok: String): SrdRef[AlususNetPublishDriver] {
-            return SrdRef[AlususNetPublishDriver]().{ alloc()~init(pubProjName, apiTok) };
+        handler this_type(pubProjName: String, apiTok: String): SRef[AlususNetPublishDriver] {
+            return SRef[AlususNetPublishDriver]().{ alloc()~init(pubProjName, apiTok) };
         }
 
         handler this.projectName: String {

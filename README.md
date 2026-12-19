@@ -16,14 +16,14 @@ Add the Nashir library to the project, including the requested driver:
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Nashir@0.7", { "Nashir.alusus", "PublishDrivers/AlususNet.alusus" });
+Apm.importPackage("Alusus/Nashir@1.0", { "Nashir.alusus", "PublishDrivers/AlususNet.alusus" });
 ```
   
 or to use SSh driver:
   
 ```
 import "Apm";
-Apm.importPackage("Alusus/Nashir@0.7", { "Nashir.alusus", "PublishDrivers/Ssh.alusus" });
+Apm.importPackage("Alusus/Nashir@1.0", { "Nashir.alusus", "PublishDrivers/Ssh.alusus" });
 ```
 
 ### Configure Nashir
@@ -122,7 +122,7 @@ The class contains the following variables:
   
   A list of libraries required by the project during building.
 
-* `publishDriver: SrdRef[PublishDriver]` 
+* `publishDriver: SRef[PublishDriver]` 
   
   The driver used to publish the project.
 

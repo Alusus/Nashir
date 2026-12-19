@@ -18,5 +18,5 @@
 اشمل "../PublishDrivers/Ssh"؛
 
 @دمج وحدة نـاشر {
-    عرف مـشغل_نشر_بروتوكول_النقل_الآمن: لقب SshPublishDriver؛
+    ترجمة ar مـشغل_نشر_بروتوكول_النقل_الآمن: SshPublishDriver؛
 }

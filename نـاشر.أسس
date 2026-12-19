@@ -18,31 +18,31 @@
 اشمل "Nashir"؛
 اشمل "Srl/Fs"؛
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/I18n@0.4")؛
+مـحا.اشمل_حزمة("Alusus/I18n@1.0")؛
 
-عرف نـاشر: لقب Nashir؛
+ترجمة ar نـاشر: Nashir؛
 @دمج وحدة نـاشر {
-    عرف إطناب: لقب verbose؛
-    عرف اضبط: لقب setup؛
-    عرف ابن: لقب build؛
-    عرف انشر: لقب publish؛
+    ترجمة ar إطناب: verbose؛
+    ترجمة ar اضبط: setup؛
+    ترجمة ar ابن: build؛
+    ترجمة ar انشر: publish؛
 
-    عرف إعـدادات: لقب Config؛
+    ترجمة ar إعـدادات: Config؛
     @دمج صنف إعـدادات {
-        عرف اسم_المشروع: لقب projectName؛
-        عرف رقم_الإصدار: لقب projectVersion؛
-        عرف منفذ_الخادم: لقب serverPort؛
-        عرف مسار_الموارد_الرئيسية_لمنصة_ويب: لقب webPlatformMainAssetsPath؛
-        عرف مسار_المنافذ_المرئية_لمنصة_ويب: لقب webPlatformUiEndpointsPath؛
-        عرف وحدات_الخادم: لقب serverModules؛
-        عرف مشغل_النشر: لقب publishDriver؛
-        عرف خيارات_الخادم: لقب serverOptions؛
-        عرف بداية_آنية: لقب startJit؛
-        عرف بداية_مبنية: لقب startExe؛
-        عرف مهيئ: لقب initializer؛
-        عرف الموارد: لقب assets؛
-        عرف الاعتماديات: لقب dependencies؛
+        ترجمة ar اسم_المشروع: projectName؛
+        ترجمة ar رقم_الإصدار: projectVersion؛
+        ترجمة ar منفذ_الخادم: serverPort؛
+        ترجمة ar مسار_الموارد_الرئيسية_لمنصة_ويب: webPlatformMainAssetsPath؛
+        ترجمة ar مسار_المنافذ_المرئية_لمنصة_ويب: webPlatformUiEndpointsPath؛
+        ترجمة ar وحدات_الخادم: serverModules؛
+        ترجمة ar مشغل_النشر: publishDriver؛
+        ترجمة ar خيارات_الخادم: serverOptions؛
+        ترجمة ar بداية_آنية: startJit؛
+        ترجمة ar بداية_مبنية: startExe؛
+        ترجمة ar مهيئ: initializer؛
+        ترجمة ar الموارد: assets؛
+        ترجمة ar الاعتماديات: dependencies؛
     }
 
-    عرف مـشغل_نشر: لقب PublishDriver؛
+    ترجمة ar مـشغل_نشر: PublishDriver؛
 }

@@ -18,8 +18,8 @@
 اشمل "../PublishDrivers/AlususNet"؛
 
 @دمج وحدة نـاشر {
-    عرف مـشغل_نشر_الأسس_نت: لقب AlususNetPublishDriver؛
+    ترجمة ar مـشغل_نشر_الأسس_نت: AlususNetPublishDriver؛
     @دمج صنف مـشغل_نشر_الأسس_نت {
-        عرف الباقة_المطلوبة: لقب desiredPlan؛
+        ترجمة ar الباقة_المطلوبة: desiredPlan؛
     }
 }

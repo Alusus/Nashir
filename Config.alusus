@@ -27,7 +27,7 @@
         def webPlatformUiEndpointsPath: String(1, "UiEndpoints/");
         def assets: Map[String, String];
         def dependencies: Array[String];
-        def publishDriver: SrdRef[PublishDriver];
+        var publishDriver: SRef[PublishDriver];
         def startJit: ref[Node](nullRef[Node]);
         def startExe: ref[Node](nullRef[Node]);
         def initializer: ref[Node](nullRef[Node]);

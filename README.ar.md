@@ -16,13 +16,13 @@
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Nashir@0.7"، { "نـاشر.أسس"، "مـشغلات_نشر/الـأسس_نت.أسس" })؛
+مـحا.اشمل_حزمة("Alusus/Nashir@1.0"، { "نـاشر.أسس"، "مـشغلات_نشر/الـأسس_نت.أسس" })؛
 ```
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Nashir@0.7", { "Nashir.alusus", "PublishDrivers/AlususNet.alusus" });
+Apm.importPackage("Alusus/Nashir@1.0", { "Nashir.alusus", "PublishDrivers/AlususNet.alusus" });
 ```
 
 </div>
@@ -31,14 +31,14 @@ Apm.importPackage("Alusus/Nashir@0.7", { "Nashir.alusus", "PublishDrivers/Alusus
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Nashir@0.7"، { "نـاشر.أسس"، "مـشغلات_نشر/بـروتوكول_النقل_الآمن.أسس" })؛
+مـحا.اشمل_حزمة("Alusus/Nashir@1.0"، { "نـاشر.أسس"، "مـشغلات_نشر/بـروتوكول_النقل_الآمن.أسس" })؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Nashir@0.7", { "Nashir.alusus", "PublishDrivers/Ssh.alusus" });
+Apm.importPackage("Alusus/Nashir@1.0", { "Nashir.alusus", "PublishDrivers/Ssh.alusus" });
 ```
 
 </div>
@@ -171,7 +171,7 @@ alusus main.alusus publish
    مسار ملفات المنافذ
   المرئية الذي تحتاج إليه مكتبة مـنصة_ويب. يُهمل في حال لم يُطلب من الناشر إنشاء الدالتين الرئيسيتين.
 
-* `الموارد: تـطبيق[نـص، نـص]` (`assets: Map[String, String]`) 
+* `الموارد: مـعجم[نـص، نـص]` (`assets: Map[String, String]`) 
   
    قائمة بمسارات الموارد التي يستخدمها البرنامج.
   ستُرفق هذه الموارد مع المشروع عند بنائه ونشره. مفتاح هذا التطبيق هو المسار المصدري للموارد بينما القيمة
@@ -183,7 +183,7 @@ alusus main.alusus publish
    قائمة المكتبات التي يحتاج إليها المشروع
   أثناء البناء.
 
-* `مشغل_النشر: سـندنا[مـشغل_نشر]` (`publishDriver: SrdRef[PublishDriver]`) 
+* `مشغل_النشر: سـندنا[مـشغل_نشر]` (`publishDriver: SRef[PublishDriver]`) 
 
   المشغل المُستخدم لنشر المشروع.
 

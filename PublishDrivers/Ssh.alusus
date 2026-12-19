@@ -38,20 +38,20 @@
             this.serviceName = serviceName;
         }
 
-        handler this_type(): SrdRef[PublishDriver] {
-            return SrdRef[SshPublishDriver]()~use_in(driver) no_injection {
+        handler this_type(): SRef[PublishDriver] {
+            return SRef[SshPublishDriver]()~use_in(driver) no_injection {
                 driver.alloc()~init();
             };
         }
 
-        handler this_type(username: String, host: String, port: Int, serverPath: String): SrdRef[PublishDriver] {
-            return SrdRef[SshPublishDriver]()~use_in(driver) no_injection {
+        handler this_type(username: String, host: String, port: Int, serverPath: String): SRef[PublishDriver] {
+            return SRef[SshPublishDriver]()~use_in(driver) no_injection {
                 driver.alloc()~init(username, host, port, serverPath, String());
             };
         }
 
-        handler this_type(username: String, host: String, port: Int, serverPath: String, serviceName: String): SrdRef[PublishDriver] {
-            return SrdRef[SshPublishDriver]()~use_in(driver) no_injection {
+        handler this_type(username: String, host: String, port: Int, serverPath: String, serviceName: String): SRef[PublishDriver] {
+            return SRef[SshPublishDriver]()~use_in(driver) no_injection {
                 driver.alloc()~init(username, host, port, serverPath, serviceName);
             };
         }
@@ -60,7 +60,7 @@
             if this.username == "" this.enterInfo();
 
             // Upload the program to the server.
-            def command: String = String.format("rsync -avhr -e 'ssh -p %i' ./Build/* %s@%s:%s"،
+            var command: String = String.format("rsync -avhr -e 'ssh -p %i' ./Build/* %s@%s:%s"،
                 this.port،
                 this.username.buf،
                 this.host.buf،
